@@ -1,5 +1,6 @@
 <html>
 <head>
+<<<<<<< Updated upstream
 <title>Home</title>
         <script src="https://code.jquery.com/jquery-3.3.1.min.js" crossorigin="anonymous"></script>
         <link rel="icon" href="images/favicon/favicon.ico" type="image/x-icon" />
@@ -41,5 +42,331 @@
           $("#header").load("template.html"); 
         });
         </script> 
+=======
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Shah | Software Engineer</title>
+    <link rel="icon" href="images/favicon/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- Space Background -->
+    <div class="space-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+
+        <!-- Floating Space Elements -->
+        <svg class="floating-element rocket-ship" viewBox="0 0 100 100">
+            <path d="M50 10 L60 40 L70 45 L60 50 L50 90 L40 50 L30 45 L40 40 Z" fill="#4A5578" opacity="0.6"/>
+            <circle cx="50" cy="30" r="8" fill="#00C9B7" opacity="0.8"/>
+        </svg>
+
+        <svg class="floating-element satellite" viewBox="0 0 100 100">
+            <rect x="35" y="35" width="30" height="30" fill="#4A5578" opacity="0.6" rx="4"/>
+            <rect x="20" y="48" width="15" height="4" fill="#00C9B7" opacity="0.8"/>
+            <rect x="65" y="48" width="15" height="4" fill="#00C9B7" opacity="0.8"/>
+        </svg>
+
+        <svg class="floating-element planet-small" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="30" fill="#A4D233" opacity="0.3"/>
+            <circle cx="50" cy="50" r="25" fill="none" stroke="#00C9B7" stroke-width="2" opacity="0.6"/>
+        </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">YS</div>
+                <span>Yash Shah</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="images/Yash_Shah_Resume.pdf" target="_blank" class="nav-link resume-btn">Resume</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-label">Software Engineer</p>
+                <h1 class="hero-name">Yash Shah</h1>
+                <h2 class="hero-title">Building scalable systems for the cloud</h2>
+                <p class="hero-description">
+                    I'm a Software Engineer at <span class="highlight">Amazon</span>, specializing in backend services, microservice architecture, and cloud-native solutions. Currently working on features that power Prime Video and Amazon's advertising platform.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="images/Yash_Shah_Resume.pdf" target="_blank" class="btn btn-secondary">View Resume</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-frame">
+                    <img src="images/main_pic.jpg" alt="Yash Shah">
+                    <div class="image-decoration"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Get to know me</p>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        Always inquisitive to know <strong>'How IT Works?'</strong>, and that's the reason I'm very much interested in building backends. I thrive on creating scalable, efficient systems that power user experiences at massive scale.
+                    </p>
+                    <p>
+                        My journey in software engineering has taken me from building cloud-based microservices for public safety at <strong>Motorola Solutions</strong> to developing high-performance APIs and frameworks at <strong>Amazon</strong>, working across advertising, fulfillment, and Prime Video.
+                    </p>
+                    <p>
+                        Apart from coding, I'm either sleeping, thinking about interesting things, and consuming various media. I like to travel, long road trips <strong>if(!timeConstrain ? roadTrip : fly)</strong>, a gamer by heart - stuck on 'Destiny 2' for a while.
+                    </p>
+                </div>
+                <div class="tech-stack">
+                    <h3>Technologies I work with</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item">C# / .NET</div>
+                        <div class="tech-item">Java</div>
+                        <div class="tech-item">Python</div>
+                        <div class="tech-item">TypeScript</div>
+                        <div class="tech-item">Node.js</div>
+                        <div class="tech-item">AWS</div>
+                        <div class="tech-item">Azure</div>
+                        <div class="tech-item">Kubernetes</div>
+                        <div class="tech-item">CosmosDB</div>
+                        <div class="tech-item">MongoDB</div>
+                        <div class="tech-item">MSSQL</div>
+                        <div class="tech-item">Hadoop/Spark</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">My Journey</p>
+                <h2 class="section-title">Work Experience</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="job-header">
+                        <h3 class="job-title">Software Engineer <span class="company">@ Amazon</span></h3>
+                        <p class="job-date">Jan 2022 - Present | Austin, TX</p>
+                    </div>
+                    <ul class="job-description">
+                        <li>Designed, developed, and released an internal framework for generating timecodes used in popular Prime Video features like "Skip Intro" and "Skip Recap"</li>
+                        <li>Led a team of 3 engineers and an applied scientist to create a scalable method for detecting director/writer credits, ensuring compliance with guild requirements</li>
+                        <li>Collaborated with Annotation teams to review ML-generated timecodes for accuracy and quality</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-header">
+                        <h3 class="job-title">Software Engineer <span class="company">@ Amazon</span></h3>
+                        <p class="job-date">Mar 2021 - Dec 2021 | Toronto, ON</p>
+                    </div>
+                    <ul class="job-description">
+                        <li>Built essential APIs for advertiser campaigns to maximize revenue per click</li>
+                        <li>Managed end-to-end feature development, from design and architecture to coding and testing</li>
+                        <li>Organized user acceptance meetups, beta launches, and prepared for global feature launches</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-header">
+                        <h3 class="job-title">Software Engineer <span class="company">@ Amazon</span></h3>
+                        <p class="job-date">Mar 2020 - Mar 2021 | Seattle, WA</p>
+                    </div>
+                    <ul class="job-description">
+                        <li>Contributed to the next-generation FulfillmentOS platform by developing a microservice that returned data within 2ms for Amazon's fulfillment centers</li>
+                        <li>Designed and architected features in close collaboration with Product Managers, Scientists, and stakeholders</li>
+                        <li>Implemented service code, unit/integration tests, and infrastructure code using CI/CD pipelines</li>
+                        <li>Developed A/B testing strategies to facilitate alpha, beta, and global feature launches</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-header">
+                        <h3 class="job-title">Software Engineer <span class="company">@ Motorola Solutions</span></h3>
+                        <p class="job-date">Sep 2017 - Mar 2020 | Chicago, IL</p>
+                    </div>
+                    <ul class="job-description">
+                        <li>Played an instrumental role in developing a cloud-based microservice architecture for state and federal query search functionality used by 911 call centers and police mobile workstations</li>
+                        <li>Created the architecture for microservices, defining APIs and schemas for seamless integration with other Motorola products</li>
+                        <li>Developed microservices using C# .NET and NodeJS</li>
+                        <li>Regularly scanned code for vulnerabilities using tools like Twistlock, Fortify, and Owasp Zap, and implemented fixes</li>
+                        <li>Used Azure CI/CD tools to deploy microservices in a Kubernetes Cluster on Azure</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-header">
+                        <h3 class="job-title">Application Developer <span class="company">@ Atos IT Solutions</span></h3>
+                        <p class="job-date">Jul 2016 - Aug 2017 | Irving, TX</p>
+                    </div>
+                    <ul class="job-description">
+                        <li>Designed, developed, and deployed ITIL-based processes for business applications</li>
+                        <li>Utilized API endpoints from various cloud platforms to create a unified platform in ServiceNow</li>
+                        <li>Enabled infrastructure ordering through ServiceNow's ticketing system with predefined cloud templates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">My Work</p>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">🚀</div>
+                    <h3 class="project-title">Amazon Alexa Integration with ServiceNow</h3>
+                    <p class="project-description">
+                        Used Amazon Alexa API to create an interaction model to request services to the system. Leveraged Amazon Lambda as engine to handle various requests to ServiceNow.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">DynamoDB</span>
+                        <span class="tag">AWS Lambda</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">☁️</div>
+                    <h3 class="project-title">Cloud Integrations with ServiceNow</h3>
+                    <p class="project-description">
+                        Worked on several Hybrid cloud platforms, creating a single optimized ServiceNow instance to provision and manage VMs across Google Cloud, Microsoft Service Fabric, and Virtualstream.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">ServiceNow</span>
+                        <span class="tag">REST API</span>
+                        <span class="tag">Google Cloud</span>
+                        <span class="tag">Azure</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">⚙️</div>
+                    <h3 class="project-title">Task Scheduler</h3>
+                    <p class="project-description">
+                        Implemented UNIX task scheduler using Red-Black Tree and Binary Heap data structures with comprehensive runtime analysis and algorithm comparison.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Data Structures</span>
+                        <span class="tag">Algorithms</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🧬</div>
+                    <h3 class="project-title">Health Informatics</h3>
+                    <p class="project-description">
+                        Worked on real-world healthcare data to extract knowledge and generate crucial relationships using Association Rule Mining on a dataset of 20,000 items.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">JSP</span>
+                        <span class="tag">Data Mining</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🌍</div>
+                    <h3 class="project-title">Hadoop Map-Reduce</h3>
+                    <p class="project-description">
+                        Applied Hadoop Map-Reduce on 25 years of weather data analyzing temperature trends. Optimized Mappers and Reducers for maximum performance.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Apache Hadoop</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Big Data</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">📊</div>
+                    <h3 class="project-title">Clustering and Visualization</h3>
+                    <p class="project-description">
+                        Cleaned weather dataset of over 1 million lines and applied K-means, FarthestFirst, and EM Clustering techniques. Visualized results using D3.js.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">D3.js</span>
+                        <span class="tag">WEKA</span>
+                        <span class="tag">Machine Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Let's Connect</p>
+                <h2 class="section-title">Get In Touch</h2>
+            </div>
+            <div class="contact-content">
+                <p class="contact-text">
+                    I'm currently open to new opportunities and interesting projects. Whether you have a question or just want to say hi, my inbox is always open!
+                </p>
+                <a href="mailto:7.yashshah@gmail.com" class="btn btn-primary">Say Hello</a>
+                <div class="social-links">
+                    <a href="https://github.com/yashshah792" target="_blank" class="social-link" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/yashshah792" target="_blank" class="social-link" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://yashshah.dev" target="_blank" class="social-link" aria-label="Website">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Built with care by Yash Shah © 2024</p>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+>>>>>>> Stashed changes
 </body>
 </html>
