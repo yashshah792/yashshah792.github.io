@@ -1,135 +1,1615 @@
-.avatar {
-    vertical-align: middle;
+/* ============================================
+   IMMERSIVE SOLAR SYSTEM PORTFOLIO
+   Journey Through The Planets
+   Electric Fusion Color Palette
+   ============================================ */
+
+:root {
+    /* Primary Accent Colors - Vibrant but Harmonious */
+    --primary-electric: #00B4D8;
+    --primary-cosmic: #7B2CBF;
+    --primary-stellar: #E63946;
+    --primary-nebula: #06FFA5;
+    --primary-solar: #FFB703;
+
+    /* Planet Colors - Rich and Saturated */
+    --earth-blue: #0077B6;
+    --earth-green: #52B788;
+    --mars-red: #D62828;
+    --mars-orange: #F77F00;
+    --jupiter-orange: #FB8500;
+    --jupiter-cream: #FFBA08;
+    --saturn-gold: #FAA307;
+    --saturn-cream: #FFD60A;
+    --neptune-blue: #0096C7;
+    --neptune-deep: #023E8A;
+
+    /* Space Colors - Deep and Rich */
+    --deep-space: #03071E;
+    --space-blue: #0A1128;
+    --nebula-purple: #5A189A;
+    --star-white: #FFFFFF;
+
+    /* Backgrounds - Darker Cosmic Theme */
+    --bg-primary: #0D1B2A;
+    --bg-secondary: #1B263B;
+    --bg-card: #1B263B;
+    --bg-overlay: rgba(27, 38, 59, 0.95);
+
+    /* Text Colors - Light for Dark Backgrounds */
+    --text-primary: #E0E1DD;
+    --text-secondary: #B1A7A6;
+    --text-muted: #778DA9;
+
+    /* Shadows & Effects */
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --glow-electric: 0 0 30px rgba(0, 180, 216, 0.6);
+    --glow-cosmic: 0 0 40px rgba(123, 44, 191, 0.6);
+    --glow-stellar: 0 0 35px rgba(230, 57, 70, 0.5);
+
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--deep-space);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary-electric), var(--primary-cosmic));
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--primary-nebula), var(--primary-stellar));
+}
+
+/* ============================================
+   UNIVERSE BACKGROUND - ANIMATED STARFIELD
+   ============================================ */
+
+.universe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at bottom, var(--space-blue) 0%, var(--deep-space) 100%);
+    z-index: -1;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 75%, white, transparent),
+        radial-gradient(2px 2px at 79% 53%, white, transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+.stars-2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 40% 20%, var(--primary-electric), transparent),
+        radial-gradient(1px 1px at 70% 80%, var(--primary-cosmic), transparent),
+        radial-gradient(1px 1px at 10% 60%, var(--primary-nebula), transparent),
+        radial-gradient(2px 2px at 85% 35%, var(--primary-stellar), transparent);
+    background-repeat: repeat;
+    background-size: 250px 250px;
+    animation: twinkle 6s ease-in-out infinite 1s;
+    opacity: 0.4;
+}
+
+.stars-3 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 25% 45%, white, transparent),
+        radial-gradient(1px 1px at 65% 15%, white, transparent),
+        radial-gradient(2px 2px at 45% 85%, white, transparent);
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    animation: twinkle 8s ease-in-out infinite 2s;
+    opacity: 0.3;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* ============================================
+   TRAVELING ROCKET - Follows Your Journey
+   ============================================ */
+
+.traveling-rocket {
+    position: fixed;
+    width: 60px;
+    height: 120px;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 500;
+    filter: drop-shadow(0 0 20px var(--primary-electric));
+    animation: rocketFloat 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.traveling-rocket svg {
+    width: 100%;
+    height: 100%;
+}
+
+.rocket-flame {
+    animation: flameFlicker 0.15s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+@keyframes rocketFloat {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-50%) translateX(-5px); }
+}
+
+@keyframes flameFlicker {
+    0% { opacity: 0.8; transform: scaleY(0.9); }
+    100% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* ============================================
+   SOLAR NAVIGATION - Planet-Based
+   ============================================ */
+
+.solar-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(13, 27, 42, 0.95);
+    backdrop-filter: blur(25px) saturate(180%);
+    border-bottom: 2px solid rgba(0, 180, 216, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Mission Control Logo */
+.mission-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-planet {
     width: 50px;
     height: 50px;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic), var(--primary-stellar));
     border-radius: 50%;
-    border: #4848f0 2px solid;
+    position: relative;
+    animation: planetPulse 3s ease-in-out infinite;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
 }
 
-.fancy {
-    font-family: 'Monoton', cursive;
-    color: #4848f0;
-    font-size: 3.3rem;
-    line-height: 0.7;
+.logo-planet::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border: 3px dashed var(--primary-nebula);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
+    animation: logoOrbit 12s linear infinite;
 }
 
-.custom-body-font{
-    /* font-family: 'Raleway', sans-serif; */
-    font-family: 'Roboto Mono', monospace
+@keyframes planetPulse {
+    0%, 100% { box-shadow: 0 0 25px rgba(168, 85, 247, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(0, 217, 255, 0.8), 0 0 60px rgba(255, 51, 153, 0.6); }
 }
 
-.navbar{
-    background-color: white;
+@keyframes logoOrbit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@media (min-width: 768px) {
-    .navbar-brand.abs
-        {
-            position: absolute;
-            width: 100%;
-            left: 0;
-            text-align: center;
-            background-color: white;
-        }
+.mission-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
 }
 
-.fixed-top-2 {
-    margin-top: 63px;
+/* Planet Navigation */
+.planet-nav {
+    display: flex;
+    gap: 35px;
+    align-items: center;
 }
 
-.nav-bottom-border{
-    border-bottom: 2px solid #4848f0;
-}
-
-.navbar-nav > li {
-  float: left;
-  position: relative;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 18
-}
-.navbar-light .navbar-nav a:hover:after {
-  border-top: 3px solid #4848f0;
-  color: dimgrey;
-  top: -2px;
-  content: " ";
-  left: 0;
-  right: 0;
-  position: absolute;
-}
-
-.nav-link{
-    padding-top: 0rem;
-    padding-bottom: 0rem;
-}
-.main-container{
-    padding-top: 110px;
-    padding-bottom: 50px;
-    /* background-color: white */
-}
-
-.main_pic{
-    width: 350px;
-    height: 445px;
-    border: #4848f0 4px solid;
-}
-
-body{
+.planet-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
     position: relative;
 }
 
-.footer_my{
+.mini-planet {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: var(--transition);
+    position: relative;
+}
+
+/* Sun Mini */
+.sun-mini {
+    background: radial-gradient(circle at 40% 40%, #FFF9E6, #FFD60A, #FB8500);
+    box-shadow:
+        inset -4px -4px 12px rgba(251, 133, 0, 0.4),
+        0 0 20px rgba(255, 193, 7, 0.8),
+        0 0 35px rgba(251, 133, 0, 0.5);
+    animation: sunGlow 3s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+    0%, 100% {
+        box-shadow:
+            inset -4px -4px 12px rgba(251, 133, 0, 0.4),
+            0 0 20px rgba(255, 193, 7, 0.8),
+            0 0 35px rgba(251, 133, 0, 0.5);
+    }
+    50% {
+        box-shadow:
+            inset -4px -4px 12px rgba(251, 133, 0, 0.4),
+            0 0 25px rgba(255, 193, 7, 1),
+            0 0 45px rgba(251, 133, 0, 0.7);
+    }
+}
+
+/* Mars Mini */
+.mars-mini {
+    background: radial-gradient(circle at 35% 35%, #F77F00, #D62828, #9D0208);
+    box-shadow:
+        inset -5px -5px 15px rgba(157, 2, 8, 0.5),
+        0 0 15px rgba(214, 40, 40, 0.6);
+}
+
+.mars-mini::before {
+    content: '';
     position: absolute;
-    left: 0;
-    bottom: 0;
     width: 100%;
-    color: dimgrey;
-    text-align: center;
-    background-color: white;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 60% 40%, transparent 3px, rgba(157, 2, 8, 0.6) 4px, transparent 5px),
+        radial-gradient(circle at 30% 70%, transparent 2px, rgba(157, 2, 8, 0.5) 3px, transparent 4px);
 }
 
-.f_cont{
-    border-top: 2px solid #4848f0;
-    font-family: 'VT323', monospace;
+/* Jupiter Mini */
+.jupiter-mini {
+    background: radial-gradient(circle at 40% 40%, #FFBA08, #FB8500, #D00000);
+    box-shadow:
+        inset -5px -5px 15px rgba(208, 0, 0, 0.4),
+        0 0 15px rgba(251, 133, 0, 0.5);
 }
 
-#paragraph_heading{
-    font-size: 20px
+.jupiter-mini::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        linear-gradient(0deg, transparent 48%, rgba(208, 0, 0, 0.5) 50%, transparent 52%),
+        linear-gradient(0deg, transparent 28%, rgba(255, 186, 8, 0.4) 30%, transparent 32%);
 }
 
-p{
-    text-align: justify
+/* Saturn Mini - With Rings */
+.saturn-mini {
+    background: radial-gradient(circle at 35% 35%, #FFD60A, #FAA307, #E85D04);
+    box-shadow:
+        inset -5px -5px 15px rgba(232, 93, 4, 0.4),
+        0 0 15px rgba(250, 163, 7, 0.5);
+    z-index: 2;
 }
 
-.card-header{
-    background-color: #4848f0;
+.saturn-mini::before {
+    content: '';
+    position: absolute;
+    width: 62px;
+    height: 16px;
+    border: 3px solid rgba(250, 163, 7, 0.7);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    z-index: -1;
+    box-shadow: 0 0 8px rgba(250, 163, 7, 0.4);
+}
+
+.saturn-mini::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        linear-gradient(0deg, transparent 38%, rgba(232, 93, 4, 0.3) 40%, transparent 42%);
+}
+
+/* Neptune Mini */
+.neptune-mini {
+    background: radial-gradient(circle at 38% 38%, #48CAE4, #0096C7, #023E8A);
+    box-shadow:
+        inset -5px -5px 15px rgba(2, 62, 138, 0.5),
+        0 0 15px rgba(0, 150, 199, 0.6);
+}
+
+.neptune-mini::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 30% 40%, rgba(72, 202, 228, 0.5), transparent 40%),
+        radial-gradient(ellipse at 70% 70%, rgba(2, 62, 138, 0.4), transparent 45%);
+}
+
+.planet-link:hover .mini-planet,
+.planet-link.active .mini-planet {
+    transform: scale(1.3);
+    filter: brightness(1.2);
+}
+
+.planet-link:hover .sun-mini,
+.planet-link.active .sun-mini {
+    box-shadow:
+        inset -4px -4px 12px rgba(251, 133, 0, 0.4),
+        0 0 30px rgba(255, 193, 7, 1),
+        0 0 50px rgba(251, 133, 0, 0.8);
+}
+
+.planet-link:hover,
+.planet-link.active {
+    color: var(--primary-cosmic);
+}
+
+.planet-link span {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Resume/Mission Briefing */
+.space-document {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
     color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
 }
 
-.card{
-    border: #4848f0 2px solid
+.space-document:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
+    background: linear-gradient(135deg, var(--primary-nebula), var(--primary-stellar));
 }
 
-.social-media-image{
+/* ============================================
+   PLANET SECTIONS - Core Structure
+   ============================================ */
+
+.planet-section {
+    min-height: 100vh;
+    position: relative;
+    padding: 140px 40px 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.planet-atmosphere {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.planet-core {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.section-planet {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    animation: rotatePlanet 60s linear infinite;
+}
+
+.planet-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Common Transmission Headers */
+.transmission-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(168, 85, 247, 0.1));
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    border-radius: 30px;
+    margin-bottom: 40px;
+}
+
+.signal {
+    font-size: 24px;
+    animation: signalPulse 2s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.transmission-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary-cosmic);
+}
+
+.planet-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 50px;
+}
+
+/* ============================================
+   PLANET EARTH - Home Section
+   ============================================ */
+
+.earth-section {
+    background: linear-gradient(135deg, #001219 0%, #0A1128 50%, #005F73 100%);
+}
+
+.earth-atmosphere {
+    background: radial-gradient(ellipse at 20% 30%, rgba(79, 195, 247, 0.15), transparent 70%);
+}
+
+.earth-section .planet-core {
+    top: 10%;
+    right: 5%;
+}
+
+.section-planet.earth-planet {
+    background: radial-gradient(circle at 50% 50%, #FFF9E6, #FFD60A, #FB8500, #DC2F02);
+    box-shadow:
+        inset -30px -30px 60px rgba(255, 140, 0, 0.3),
+        0 0 150px rgba(255, 193, 7, 0.9),
+        0 0 250px rgba(251, 133, 0, 0.6);
+    animation: sunPulse 4s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+    0%, 100% {
+        box-shadow:
+            inset -30px -30px 60px rgba(255, 140, 0, 0.3),
+            0 0 150px rgba(255, 193, 7, 0.9),
+            0 0 250px rgba(251, 133, 0, 0.6);
+    }
+    50% {
+        box-shadow:
+            inset -30px -30px 60px rgba(255, 140, 0, 0.3),
+            0 0 180px rgba(255, 193, 7, 1),
+            0 0 300px rgba(251, 133, 0, 0.8);
+    }
+}
+
+.earth-surface {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(255, 152, 0, 0.6), transparent 15%),
+        radial-gradient(circle at 70% 60%, rgba(255, 111, 0, 0.5), transparent 18%),
+        radial-gradient(circle at 50% 20%, rgba(255, 193, 7, 0.7), transparent 12%),
+        radial-gradient(circle at 80% 80%, rgba(251, 133, 0, 0.6), transparent 16%);
+    animation: solarFlares 20s linear infinite;
+}
+
+@keyframes solarFlares {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.planet-clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 40% 30%, rgba(255, 235, 59, 0.4), transparent 35%),
+        radial-gradient(ellipse at 70% 70%, rgba(255, 193, 7, 0.3), transparent 30%),
+        radial-gradient(ellipse at 20% 80%, rgba(251, 133, 0, 0.35), transparent 32%);
+    animation: coronaRotate 15s linear infinite;
+}
+
+@keyframes coronaRotate {
+    from { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.05); }
+    to { transform: rotate(360deg) scale(1); }
+}
+
+/* Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.mission-brief {
+    animation: fadeInUp 0.8s ease both;
+}
+
+.astronaut-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(56px, 8vw, 76px);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic), var(--primary-stellar));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background-size: 200% 200%;
+    animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.mission-title {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+}
+
+.mission-description {
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 45px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, var(--primary-cosmic), var(--primary-stellar));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Mission Stats */
+.mission-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px 30px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 2px solid rgba(0, 180, 216, 0.3);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-cosmic);
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Action Controls */
+.action-controls {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.primary-control, .secondary-control {
+    padding: 18px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.primary-control {
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic), var(--primary-stellar));
+    color: white;
+    box-shadow: 0 6px 25px rgba(168, 85, 247, 0.4);
+    background-size: 200% 200%;
+    animation: gradientShift 5s ease infinite;
+}
+
+.primary-control:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(168, 85, 247, 0.6);
+}
+
+.secondary-control {
+    background: var(--bg-card);
+    color: var(--primary-electric);
+    border: 3px solid var(--primary-electric);
+}
+
+.secondary-control:hover {
+    background: linear-gradient(135deg, var(--primary-cosmic), var(--primary-stellar));
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Astronaut Visual - Space Helmet */
+.astronaut-visual {
+    animation: fadeInRight 0.8s ease 0.2s both;
+}
+
+.space-helmet {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.space-helmet img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 8px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 25px 70px rgba(168, 85, 247, 0.35),
+        inset 0 0 60px rgba(0, 217, 255, 0.1);
+    transition: var(--transition);
+}
+
+.space-helmet:hover img {
+    transform: scale(1.05);
+    box-shadow:
+        0 30px 90px rgba(168, 85, 247, 0.5),
+        inset 0 0 80px rgba(0, 217, 255, 0.2);
+}
+
+.helmet-glass {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), transparent);
+    pointer-events: none;
+}
+
+.oxygen-indicator {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 217, 255, 0.2);
+    border: 3px solid var(--primary-nebula);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.oxygen-level {
     width: 30px;
     height: 30px;
+    background: var(--primary-nebula);
+    border-radius: 50%;
+    animation: oxygenPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 20px var(--primary-nebula);
 }
 
-.social-media-image-header{
-    padding-bottom: 10px;
-    padding-right: 10px;
-    width: 50px;
-    height: 50px;
+@keyframes oxygenPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
 }
 
-.span-padding{
-    padding-left: 20px;
+/* ============================================
+   ORBITAL SKILL SYSTEM - Skills Orbit You
+   ============================================ */
+
+.orbital-system {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
 }
 
-.p-padding{
-    padding-top: 40px;
+.orbit-ring {
+    position: absolute;
+    border: 2px dashed rgba(168, 85, 247, 0.25);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
-.nav_container_custom{
-    padding-top: 0.5rem;
-    padding-bottom: 0.2rem;
+.ring-1 {
+    width: 650px;
+    height: 650px;
+    animation: rotateOrbit 30s linear infinite;
+}
+
+.ring-2 {
+    width: 800px;
+    height: 800px;
+    animation: rotateOrbit 40s linear infinite reverse;
+}
+
+.ring-3 {
+    width: 950px;
+    height: 950px;
+    animation: rotateOrbit 50s linear infinite;
+}
+
+.orbiting-skill {
+    position: absolute;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.95), rgba(168, 85, 247, 0.95));
+    color: white;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+    animation: orbitSkill 10s linear infinite;
+    animation-delay: var(--delay);
+    transform-origin: center;
+    top: 50%;
+    left: 50%;
+}
+
+.ring-1 .orbiting-skill {
+    margin-left: -325px;
+}
+
+.ring-2 .orbiting-skill {
+    margin-left: -400px;
+}
+
+.ring-3 .orbiting-skill {
+    margin-left: -475px;
+}
+
+@keyframes rotateOrbit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbitSkill {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+/* ============================================
+   PLANET MARS - About Section
+   ============================================ */
+
+.mars-section {
+    background: linear-gradient(135deg, #1A0000 0%, #3D0814 50%, #5C0F1F 100%);
+}
+
+.mars-atmosphere {
+    background: radial-gradient(ellipse at 80% 20%, rgba(220, 76, 62, 0.2), transparent 70%);
+}
+
+.mars-section .planet-core {
+    top: 15%;
+    left: 5%;
+}
+
+.section-planet.mars-planet {
+    background: radial-gradient(circle at 35% 35%, var(--mars-orange), var(--mars-red), #B71C1C);
+    box-shadow:
+        inset -30px -30px 60px rgba(0, 0, 0, 0.4),
+        0 0 100px rgba(220, 76, 62, 0.5);
+}
+
+.mars-surface-detail {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 60% 40%, transparent 25px, rgba(183, 28, 28, 0.5) 30px, transparent 35px),
+        radial-gradient(circle at 30% 70%, transparent 15px, rgba(183, 28, 28, 0.4) 20px, transparent 25px),
+        radial-gradient(circle at 80% 60%, transparent 20px, rgba(156, 39, 176, 0.3) 25px, transparent 30px);
+    animation: rotateSurface 70s linear infinite reverse;
+}
+
+.mars-dust {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 74, 0.3), transparent);
+    animation: dustStorm 15s linear infinite;
+}
+
+@keyframes dustStorm {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+.mars-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.mission-log {
+    background: var(--bg-overlay);
+    padding: 50px;
+    border-radius: 30px;
+    border: 2px solid rgba(214, 40, 40, 0.3);
+    box-shadow: var(--shadow-md);
+}
+
+.log-entry {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.log-entry strong {
+    background: linear-gradient(135deg, var(--mars-orange), var(--mars-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Tech Satellite */
+.tech-satellite {
+    background: var(--bg-overlay);
+    padding: 40px;
+    border-radius: 30px;
+    border: 2px solid rgba(0, 180, 216, 0.3);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-satellite::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(135deg, transparent, rgba(0, 217, 255, 0.05), transparent);
+    animation: satelliteScan 8s linear infinite;
+}
+
+@keyframes satelliteScan {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.satellite-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.tech-constellation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.tech-star {
+    padding: 14px 20px;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(168, 85, 247, 0.1));
+    border: 2px solid rgba(168, 85, 247, 0.2);
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.tech-star:hover {
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
+    border-color: transparent;
+}
+
+/* ============================================
+   PLANET JUPITER - Experience Section
+   ============================================ */
+
+.jupiter-section {
+    background: linear-gradient(135deg, #261200 0%, #432818 50%, #7F4F24 100%);
+}
+
+.jupiter-atmosphere {
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 183, 77, 0.2), transparent 70%);
+}
+
+.jupiter-section .planet-core {
+    top: 20%;
+    right: 8%;
+    width: 600px;
+    height: 600px;
+}
+
+.section-planet.jupiter-planet {
+    background: radial-gradient(circle at 40% 40%, #FFE082, var(--jupiter-orange), var(--jupiter-red));
+    box-shadow:
+        inset -40px -40px 80px rgba(0, 0, 0, 0.3),
+        0 0 120px rgba(255, 183, 77, 0.5);
+}
+
+.jupiter-surface {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        linear-gradient(0deg, transparent 48%, rgba(230, 74, 25, 0.4) 50%, transparent 52%),
+        linear-gradient(0deg, transparent 28%, rgba(255, 224, 130, 0.3) 30%, transparent 32%),
+        linear-gradient(0deg, transparent 68%, rgba(255, 183, 77, 0.3) 70%, transparent 72%);
+    animation: jupiterBands 40s linear infinite;
+}
+
+@keyframes jupiterBands {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+.jupiter-storm {
+    position: absolute;
+    width: 100px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(230, 74, 25, 0.8), transparent);
+    border-radius: 50%;
+    top: 50%;
+    left: 30%;
+    animation: stormRotate 20s linear infinite;
+}
+
+@keyframes stormRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Space Timeline */
+.space-timeline {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.space-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--primary-electric), var(--primary-cosmic), var(--primary-stellar));
+    border-radius: 2px;
+}
+
+.timeline-waypoint {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.waypoint-marker {
+    position: absolute;
+    left: -10px;
+    top: 30px;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    border-radius: 50%;
+    border: 5px solid var(--bg-primary);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.7);
+    z-index: 2;
+}
+
+.waypoint-card {
+    background: var(--bg-overlay);
+    padding: 40px 45px;
+    padding-left: 60px;
+    border-radius: 28px;
+    margin-left: 40px;
+    border: 2px solid rgba(0, 180, 216, 0.3);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.waypoint-card:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-cosmic);
+}
+
+.waypoint-header {
+    margin-bottom: 24px;
+}
+
+.waypoint-header h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.station {
+    background: linear-gradient(135deg, var(--jupiter-orange), var(--jupiter-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+}
+
+.stardate {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.mission-objectives {
+    list-style: none;
+}
+
+.mission-objectives li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.mission-objectives li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary-cosmic);
+    font-weight: 900;
+    font-size: 18px;
+}
+
+/* ============================================
+   PLANET SATURN - Projects Section
+   ============================================ */
+
+.saturn-section {
+    background: linear-gradient(135deg, #332701 0%, #5C4813 50%, #997324 100%);
+}
+
+.saturn-atmosphere {
+    background: radial-gradient(ellipse at 30% 70%, rgba(255, 213, 79, 0.2), transparent 70%);
+}
+
+.saturn-section .planet-core {
+    bottom: 10%;
+    left: 8%;
+    width: 550px;
+    height: 550px;
+}
+
+.section-planet.saturn-planet {
+    background: radial-gradient(circle at 35% 35%, #FFF9C4, var(--saturn-gold), #F9A825);
+    box-shadow:
+        inset -35px -35px 70px rgba(0, 0, 0, 0.25),
+        0 0 110px rgba(255, 213, 79, 0.5);
+}
+
+.saturn-surface {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        linear-gradient(0deg, transparent 38%, rgba(249, 168, 37, 0.3) 40%, transparent 42%),
+        linear-gradient(0deg, transparent 58%, rgba(255, 249, 196, 0.2) 60%, transparent 62%);
+    animation: rotateSurface 55s linear infinite;
+}
+
+.saturn-rings-main {
+    position: absolute;
+    width: 140%;
+    height: 40%;
+    border: 30px solid;
+    border-color: rgba(255, 213, 79, 0.4) transparent;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    box-shadow:
+        inset 0 0 30px rgba(255, 213, 79, 0.3),
+        0 0 40px rgba(255, 213, 79, 0.3);
+    animation: ringRotate 30s linear infinite;
+}
+
+@keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg); }
+    to { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg); }
+}
+
+/* Project Constellation */
+.project-constellation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 40px;
+}
+
+.project-satellite {
+    background: var(--bg-overlay);
+    padding: 45px;
+    border-radius: 30px;
+    border: 2px solid rgba(0, 180, 216, 0.3);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-satellite::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.08), transparent);
+    transition: left 0.6s;
+}
+
+.project-satellite:hover::before {
+    left: 100%;
+}
+
+.project-satellite:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-cosmic);
+}
+
+.satellite-icon {
+    font-size: 40px;
+    margin-bottom: 24px;
+}
+
+.project-satellite h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+}
+
+.project-satellite p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 26px;
+}
+
+.satellite-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.satellite-tags span {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.12), rgba(168, 85, 247, 0.12));
+    border: 2px solid rgba(168, 85, 247, 0.25);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--primary-cosmic);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.satellite-tags span:hover {
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   PLANET NEPTUNE - Contact Section
+   ============================================ */
+
+.neptune-section {
+    background: linear-gradient(135deg, #001B3D 0%, #00395F 50%, #005986 100%);
+}
+
+.neptune-atmosphere {
+    background: radial-gradient(ellipse at 60% 40%, rgba(66, 165, 245, 0.2), transparent 70%);
+}
+
+.neptune-section .planet-core {
+    top: 12%;
+    right: 10%;
+    width: 480px;
+    height: 480px;
+}
+
+.section-planet.neptune-planet {
+    background: radial-gradient(circle at 38% 38%, #64B5F6, var(--neptune-blue), var(--neptune-deep));
+    box-shadow:
+        inset -32px -32px 65px rgba(0, 0, 0, 0.35),
+        0 0 105px rgba(66, 165, 245, 0.5);
+}
+
+.neptune-surface {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 30% 40%, rgba(100, 181, 246, 0.5), transparent 40%),
+        radial-gradient(ellipse at 70% 70%, rgba(25, 118, 210, 0.4), transparent 45%);
+    animation: rotateSurface 65s linear infinite;
+}
+
+.neptune-winds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(45deg, transparent 30%, rgba(100, 181, 246, 0.4) 50%, transparent 70%);
+    animation: windSweep 12s linear infinite;
+}
+
+@keyframes windSweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Contact Station */
+.contact-station {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-message {
+    font-size: 20px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+}
+
+.primary-control.large {
+    font-size: 18px;
+    padding: 22px 50px;
+}
+
+.communication-channels {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 60px;
+}
+
+.channel-link {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(168, 85, 247, 0.15));
+    border: 3px solid rgba(168, 85, 247, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-cosmic);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.channel-link:hover {
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    color: white;
+    transform: translateY(-6px) scale(1.15);
+    box-shadow: 0 12px 35px rgba(168, 85, 247, 0.5);
+    border-color: transparent;
+}
+
+.channel-link svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.space-footer {
+    padding: 60px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(10, 14, 39, 0.05));
+    border-top: 2px solid rgba(168, 85, 247, 0.15);
+}
+
+.space-footer p {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes rotatePlanet {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes rotateSurface {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .content-grid,
+    .mars-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .astronaut-visual {
+        order: -1;
+    }
+
+    .space-helmet {
+        max-width: 350px;
+    }
+
+    .planet-core {
+        width: 350px !important;
+        height: 350px !important;
+    }
+
+    .orbit-ring {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 15px 25px;
+    }
+
+    .planet-nav {
+        display: none;
+    }
+
+    .mission-name {
+        font-size: 18px;
+    }
+
+    .planet-section {
+        padding: 120px 30px 80px;
+    }
+
+    .planet-core {
+        width: 250px !important;
+        height: 250px !important;
+    }
+
+    .mission-stats {
+        gap: 20px;
+    }
+
+    .stat-card {
+        padding: 15px 20px;
+    }
+
+    .project-constellation {
+        grid-template-columns: 1fr;
+    }
+
+    .space-timeline::before {
+        left: 15px;
+    }
+
+    .waypoint-card {
+        margin-left: 50px;
+        padding-left: 35px;
+    }
+
+    .waypoint-marker {
+        left: 5px;
+    }
+
+    .traveling-rocket {
+        width: 40px;
+        height: 80px;
+        right: 20px;
+    }
+
+    .communication-channels {
+        gap: 20px;
+    }
+
+    .channel-link {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Selection */
+::selection {
+    background: linear-gradient(135deg, var(--primary-electric), var(--primary-cosmic));
+    color: white;
 }
