@@ -276,9 +276,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = document.querySelectorAll('.nav-links a');
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
+            if (link.getAttribute('target') === '_blank') return;
+            
             e.preventDefault();
             const targetId = link.getAttribute('data-target');
-            document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
             
             navLinks.forEach(l => l.classList.remove('active'));
             link.classList.add('active');
