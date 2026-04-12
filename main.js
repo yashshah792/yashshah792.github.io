@@ -1,7 +1,4 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import * as THREE from "three";
-
+// Removed Node.JS imports to enable universal pure-static hosting without build dependencies
 gsap.registerPlugin(ScrollTrigger);
 
 // --- 1. BOOT SEQUENCE (STARTING LIGHTS) ---
