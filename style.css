@@ -520,7 +520,7 @@ html, body {
     font-family: var(--font-hud);
     font-size: 0.75rem;
     color: rgba(255,255,255,0.8);
-    width: 180px;
+    width: 240px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -547,7 +547,7 @@ html, body {
 .telemetry-val {
     font-family: var(--font-hud);
     font-size: 0.7rem;
-    width: 35px;
+    width: 75px;
     text-align: right;
 }
 .text-blue { color: var(--neon-blue); }
