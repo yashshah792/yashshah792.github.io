@@ -429,20 +429,126 @@ html, body {
 .tech-specs .bullet { color: var(--neon-blue); margin-right: 0.5rem; font-family: var(--font-hud); }
 
 /* SECTION 3: SKILLS */
-.specs-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+.tech-panels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
 }
-.spec-icon {
-    font-family: var(--font-hud); font-size: 3rem; color: rgba(255,255,255,0.05);
-    position: absolute; top: 1rem; right: 1rem; line-height: 1;
+
+.tech-panel {
+    background: rgba(10, 12, 16, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    padding: 1.5rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
 }
-.spec-title { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
-.spec-desc { color: var(--apple-gray); margin-bottom: 1.5rem; font-size: 0.9rem; }
-.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.skill-tags span {
-    background: rgba(255,255,255,0.05); padding: 0.3rem 0.8rem;
-    border-radius: 20px; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.1);
+
+.tech-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--neon-blue);
+    opacity: 0.5;
 }
+
+.tech-panel.panel-sys::before { background: var(--accent-red); }
+.tech-panel.panel-cmd::before { background: var(--neon-blue); }
+.tech-panel.panel-pld::before { background: var(--apple-white); }
+.tech-panel.panel-ai::before { background: #ff00ff; }
+
+.tech-panel:hover {
+    background: rgba(15, 20, 25, 0.9);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.panel-id {
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+}
+
+.panel-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    margin: 0 10px;
+    flex-grow: 1;
+}
+
+.panel-status {
+    font-family: var(--font-hud);
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border: 1px solid;
+    border-radius: 2px;
+    letter-spacing: 1px;
+}
+.status-nominal { color: var(--neon-blue); border-color: var(--neon-blue); }
+.status-warn { color: var(--accent-red); border-color: var(--accent-red); }
+.status-active { color: var(--neon-green); border-color: var(--neon-green); }
+.status-ai { color: #ff00ff; border-color: #ff00ff; }
+
+.telemetry-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    gap: 15px;
+}
+
+.telemetry-label {
+    font-family: var(--font-hud);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.8);
+    width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.telemetry-track {
+    flex-grow: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+}
+
+.telemetry-fill {
+    height: 100%;
+}
+
+.fill-blue { background: var(--neon-blue); box-shadow: 0 0 8px var(--neon-blue); }
+.fill-red { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+.fill-green { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+.fill-magenta { background: #ff00ff; box-shadow: 0 0 8px #ff00ff; }
+
+.telemetry-val {
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    width: 35px;
+    text-align: right;
+}
+.text-blue { color: var(--neon-blue); }
+.text-red { color: var(--accent-red); }
+.text-green { color: var(--neon-green); }
+.text-magenta { color: #ff00ff; }
+.text-white { color: #fff; }
 
 /* SECTION 4: PROJECTS */
 .project-carousel {

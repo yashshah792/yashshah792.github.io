@@ -220,169 +220,107 @@
                         <div class="title-decorator"></div>
                     </div>
 
-                    <div class="specs-grid">
-                        <!-- Card 1: Propulsion -->
-                        <div class="spec-card glass-card hover-glow" style="border-top: 2px solid rgba(255,10,10,0.5);">
-                            <div class="spec-icon text-accent-red opacity-20">01_SYS</div>
-                            <h3 class="spec-title tracking-widest text-xl text-apple-light flex items-center gap-2">
-                                <span class="w-2 h-2 bg-accent-red rounded-full blink"></span> PROPULSION CORE</h3>
-                            <p class="spec-desc font-mono text-xs opacity-70 mb-8">BACKEND & ARCHITECTURE</p>
-
-                            <div class="telemetry-readouts space-y-6">
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">JAVA / PYTHON</span>
-                                        <span class="text-neon-blue">OPT MAX</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[95%] shadow-[0_0_10px_var(--neon-blue)] blink"
-                                            style="animation-duration: 3s"></div>
-                                    </div>
+                    <div class="tech-panels-grid">
+                        <!-- Card 1: Sys -->
+                        <div class="tech-panel panel-sys">
+                            <div class="panel-header">
+                                <span class="panel-id">01_SYS</span>
+                                <h3 class="panel-title">PROPULSION CORE</h3>
+                                <div class="panel-status status-warn">MAX LOAD</div>
+                            </div>
+                            <div class="panel-body">
+                            	<div class="telemetry-row">
+                                    <div class="telemetry-label">JAVA / PYTHON</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 95%;"></div></div>
+                                    <div class="telemetry-val text-blue">OPT</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">SYSTEM DESIGN</span>
-                                        <span class="text-accent-red blink">MAX LOAD</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-accent-red h-full w-[99%] shadow-[0_0_10px_var(--accent-red)]">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">SYSTEM DESIGN</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-red blink" style="width: 99%;"></div></div>
+                                    <div class="telemetry-val text-red">MAX</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">GO / C++ NODE</span>
-                                        <span class="text-neon-blue">NOMINAL</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[88%] shadow-[0_0_10px_var(--neon-blue)]">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">GO / C++ NODE</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 88%;"></div></div>
+                                    <div class="telemetry-val text-blue">NOM</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Card 2: Mission Control -->
-                        <div class="spec-card glass-card hover-glow" style="border-top: 2px solid rgba(0,255,255,0.5);">
-                            <div class="spec-icon text-neon-blue opacity-20">02_CMD</div>
-                            <h3 class="spec-title tracking-widest text-xl text-neon-blue flex items-center gap-2"><span
-                                    class="w-2 h-2 bg-neon-blue rounded-full blink"></span> MISSION CONTROL</h3>
-                            <p class="spec-desc font-mono text-xs opacity-70 mb-8">LEADERSHIP & STRATEGY</p>
-
-                            <div class="telemetry-readouts space-y-6">
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">PERFORMANCE COACHING</span>
-                                        <span class="text-neon-blue">OPT MAX</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[95%] shadow-[0_0_10px_var(--neon-blue)]">
-                                        </div>
-                                    </div>
+                        <!-- Card 2: Cmd -->
+                        <div class="tech-panel panel-cmd">
+                            <div class="panel-header">
+                                <span class="panel-id">02_CMD</span>
+                                <h3 class="panel-title">MISSION CONTROL</h3>
+                                <div class="panel-status status-active">ACTIVE</div>
+                            </div>
+                            <div class="panel-body">
+                            	<div class="telemetry-row">
+                                    <div class="telemetry-label">PERF. COACHING</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 95%;"></div></div>
+                                    <div class="telemetry-val text-blue">MAX</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">CROSS-TEAM ALIGNMENT</span>
-                                        <span class="text-neon-blue">SYNCED</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[92%] shadow-[0_0_10px_var(--neon-blue)]">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">TEAM ALIGNMENT</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 92%;"></div></div>
+                                    <div class="telemetry-val text-blue">SYNC</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">EXECUTION VELOCITY</span>
-                                        <span class="text-neon-green">ACTIVE</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div
-                                            class="bg-neon-green h-full w-[88%] shadow-[0_0_10px_var(--neon-green)] opacity-80 blink">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">EXEC VELOCITY</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-green" style="width: 88%;"></div></div>
+                                    <div class="telemetry-val text-green">ACT</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Card 3: Payload -->
-                        <div class="spec-card glass-card hover-glow"
-                            style="border-top: 2px solid rgba(255,255,255,0.3);">
-                            <div class="spec-icon text-white opacity-10">03_PLD</div>
-                            <h3 class="spec-title tracking-widest text-xl flex items-center gap-2"><span
-                                    class="w-2 h-2 bg-white rounded-full"></span> ORBITAL PAYLOAD</h3>
-                            <p class="spec-desc font-mono text-xs opacity-70 mb-8">DATA & INFRASTRUCTURE</p>
-
-                            <div class="telemetry-readouts space-y-6">
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">AWS / AZURE / SNOWFLAKE</span>
-                                        <span class="text-neon-blue">STABLE</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[94%] shadow-[0_0_10px_var(--neon-blue)]"></div>
-                                    </div>
+                        <!-- Card 3: Pld -->
+                        <div class="tech-panel panel-pld">
+                            <div class="panel-header">
+                                <span class="panel-id">03_PLD</span>
+                                <h3 class="panel-title">ORBITAL PAYLOAD</h3>
+                                <div class="panel-status status-nominal">ONLINE</div>
+                            </div>
+                            <div class="panel-body">
+                            	<div class="telemetry-row">
+                                    <div class="telemetry-label">AWS / SNOWFLAKE</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 94%;"></div></div>
+                                    <div class="telemetry-val text-blue">STB</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">DYNAMODB / POSTGRESQL / REDIS</span>
-                                        <span class="text-neon-blue">ONLINE</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[96%] shadow-[0_0_10px_var(--neon-blue)]">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">DB / REDIS</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 96%;"></div></div>
+                                    <div class="telemetry-val text-blue">ONL</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">ELASTICSEARCH / DRUID</span>
-                                        <span class="text-accent-red">SCALING</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-accent-red h-full w-[89%] shadow-[0_0_10px_var(--accent-red)] blink" style="animation-duration: 2s">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">ELASTIC / DRUID</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-red blink" style="width: 89%;"></div></div>
+                                    <div class="telemetry-val text-red">SCL</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Card 4: AI & Autonomous Agents -->
-                        <div class="spec-card glass-card hover-glow"
-                            style="border-top: 2px solid rgba(255, 0, 255, 0.5);">
-                            <div class="spec-icon opacity-20" style="color: #f0f;">04_AI</div>
-                            <h3 class="spec-title tracking-widest text-xl flex items-center gap-2" style="color: #f0f;"><span
-                                    class="w-2 h-2 rounded-full blink" style="background-color: #f0f;"></span> COGNITIVE SYSTEMS</h3>
-                            <p class="spec-desc font-mono text-xs opacity-70 mb-8">AI ENABLEMENT & AGENTS</p>
-
-                            <div class="telemetry-readouts space-y-6">
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">LLM ORCHESTRATION</span>
-                                        <span class="text-neon-blue">TUNED</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[96%] shadow-[0_0_10px_var(--neon-blue)]"></div>
-                                    </div>
+                        <!-- Card 4: AI -->
+                        <div class="tech-panel panel-ai">
+                            <div class="panel-header">
+                                <span class="panel-id" style="color: #f0f;">04_AI</span>
+                                <h3 class="panel-title" style="color: #f0f;">COGNITIVE SYS</h3>
+                                <div class="panel-status status-ai blink" style="animation-duration: 2s;">ENGAGED</div>
+                            </div>
+                            <div class="panel-body">
+                            	<div class="telemetry-row">
+                                    <div class="telemetry-label">LLM ORCH.</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 96%;"></div></div>
+                                    <div class="telemetry-val text-blue">TUNE</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">AUTONOMOUS AGENTS</span>
-                                        <span style="color: #f0f;">ENGAGED</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="h-full w-[98%] blink"
-                                            style="background-color: #f0f; box-shadow: 0 0 10px #f0f; animation-duration: 2.5s;">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label" style="color: #f0f;">AUTONOMOUS AGT</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-magenta blink" style="width: 98%; box-shadow: 0 0 10px #f0f;"></div></div>
+                                    <div class="telemetry-val text-magenta">ENG</div>
                                 </div>
-                                <div class="readout-item">
-                                    <div class="flex justify-between font-hud text-xs mb-2">
-                                        <span class="text-white tracking-widest">RAG / VECTOR DATA</span>
-                                        <span class="text-neon-blue">STREAMING</span>
-                                    </div>
-                                    <div class="w-full bg-space-black h-1.5 rounded overflow-hidden">
-                                        <div class="bg-neon-blue h-full w-[92%] shadow-[0_0_10px_var(--neon-blue)]">
-                                        </div>
-                                    </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-label">RAG / VECTOR</div>
+                                    <div class="telemetry-track"><div class="telemetry-fill fill-blue" style="width: 92%;"></div></div>
+                                    <div class="telemetry-val text-blue">STR</div>
                                 </div>
                             </div>
                         </div>
