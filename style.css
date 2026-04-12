@@ -520,7 +520,7 @@ html, body {
     font-family: var(--font-hud);
     font-size: 0.75rem;
     color: rgba(255,255,255,0.8);
-    width: 130px;
+    width: 180px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
