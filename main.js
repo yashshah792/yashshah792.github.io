@@ -108,11 +108,11 @@ function initSections() {
 
         const tl = gsap.timeline({
             scrollTrigger: {
-                trigger: experienceSection,
-                start: "top 25%",
-                end: "+=150%", // Fast enough, not too slow
-                pin: true,
-                scrub: 1,
+                trigger: '.timeline-track',
+                start: "top 50%",
+                end: "bottom 50%",
+                pin: false,
+                scrub: 0.5,
                 onUpdate: (self) => {
                     // Check scrolling speed to emit smoke
                     if (Math.abs(self.getVelocity()) > 20) {
