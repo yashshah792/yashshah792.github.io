@@ -8,7 +8,9 @@
     <title>Yash Shah | Orbital Apex</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
 </head>
 
@@ -25,7 +27,7 @@
         <div class="hud-telemetry top-left">
             <div class="label">PILOT</div>
             <div class="value">YASH SHAH</div>
-            <div class="sub-label">STAFF SWE [APPLE]</div>
+            <div class="sub-label">Staff Software Engineer [APPLE ]</div>
         </div>
         <div class="hud-telemetry top-right text-right">
             <div class="label">SYS STATUS</div>
@@ -35,12 +37,16 @@
         <div class="hud-telemetry bottom-left">
             <div class="label">VELOCITY (MACH)</div>
             <div class="value" id="hud-velocity">0.00</div>
-            <div class="telemetry-bar"><div class="bar-fill" id="velocity-bar"></div></div>
+            <div class="telemetry-bar">
+                <div class="bar-fill" id="velocity-bar"></div>
+            </div>
         </div>
         <div class="hud-telemetry bottom-right text-right">
             <div class="label">ALTITUDE (KM)</div>
             <div class="value" id="hud-altitude">0000</div>
-            <div class="telemetry-bar right-align"><div class="bar-fill" id="altitude-bar"></div></div>
+            <div class="telemetry-bar right-align">
+                <div class="bar-fill" id="altitude-bar"></div>
+            </div>
         </div>
 
         <!-- Center Crosshair/Focus -->
@@ -64,35 +70,52 @@
     <!-- Main Content -->
     <main class="viewport-container" id="smooth-wrapper">
         <div id="smooth-content">
-            
+
             <!-- SECTION 1: LAUNCHPAD -->
             <section id="launchpad" class="panel section-launchpad">
                 <!-- Background track lines -->
                 <div class="track-lines-bg"></div>
                 <div class="starfield-bg"></div>
-                
+
                 <div class="content-wrapper">
                     <div class="launch-sequence">
                         <div class="starting-lights">
                             <!-- F1 Starting Lights -->
-                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
-                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
-                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
-                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
-                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
+                            <div class="light-group">
+                                <div class="light"></div>
+                                <div class="light"></div>
+                            </div>
+                            <div class="light-group">
+                                <div class="light"></div>
+                                <div class="light"></div>
+                            </div>
+                            <div class="light-group">
+                                <div class="light"></div>
+                                <div class="light"></div>
+                            </div>
+                            <div class="light-group">
+                                <div class="light"></div>
+                                <div class="light"></div>
+                            </div>
+                            <div class="light-group">
+                                <div class="light"></div>
+                                <div class="light"></div>
+                            </div>
                         </div>
                     </div>
                     <div class="hero-title-group">
                         <h2 class="pre-title">MISSION COMMANDER</h2>
                         <h1 class="main-title glitch-effect" data-text="YASH SHAH">YASH SHAH</h1>
-                        <h3 class="role-title">Staff Software Engineer <span class="text-apple">@Apple</span></h3>
+                        <h3 class="role-title">Staff Software Engineer <span class="text-apple">@Apple </span></h3>
                         <p class="mission-brief text-light-gray">
-                            Architecting high-velocity systems that defy gravity and operate at limitless scale.<br>
-                            Merging the precision of F1 telemetry with the vastness of space exploration.
+                            Re-architecting global-scale distributed platforms and high-velocity ML infrastructure across Apple and Amazon.<br>
+                            Driving multi-team execution and ultra-low-latency system design with the relentless precision of F1 telemetry.
                         </p>
                         <div class="scroll-indicator mt-8">
                             <span>ENGAGE THRUSTERS</span>
-                            <div class="mouse"><div class="wheel"></div></div>
+                            <div class="mouse">
+                                <div class="wheel"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -105,27 +128,32 @@
                         <h2 class="section-title">FLIGHT LOGS</h2>
                         <div class="title-decorator"></div>
                     </div>
-                    
+
                     <div class="timeline-track">
                         <div class="track-line-vertical"></div>
-                        
+
                         <div class="f1-car-marker text-accent-red" id="f1-car">
                             <div id="smoke-container"></div>
-                            <img src="/lego_f1_pristine.png" alt="Ferrari Lego F1 Car" class="car-image relative z-10" />
+                            <img src="/lego_f1_pristine.png" alt="Ferrari Lego F1 Car"
+                                class="car-image relative z-10" />
                         </div>
-                        
+
                         <!-- Apple -->
                         <div class="timeline-node current-node">
                             <div class="node-marker glow-apple"></div>
                             <div class="node-content glass-card border-apple">
                                 <div class="node-time text-apple-light mb-1">JUNE 2025 — PRESENT</div>
                                 <h3>Staff Software Engineer / Engineering Manager</h3>
-                                <h4 class="company apple mb-3 text-apple">Apple 🍎 // Austin, TX</h4>
+                                <h4 class="company apple mb-3 text-apple">Apple  // Austin, TX</h4>
                                 <ul class="tech-specs">
-                                    <li><span class="bullet">></span> Own quarterly roadmaps, sprint planning, execution tracking, and drive alignment across leadership.</li>
-                                    <li><span class="bullet">></span> Re-architected the Apple 🍎 Ads Attribution platform; migrated 10+ services reducing time-to-market by 80%.</li>
-                                    <li><span class="bullet">></span> Directed multi-team migration of advertiser reporting to Apache Druid and established new API standards.</li>
-                                    <li><span class="bullet">></span> Led the launch of Insights BI tool and designed a multi-domain Ads on Maps architecture.</li>
+                                    <li><span class="bullet">></span> Own quarterly roadmaps, sprint planning, execution
+                                        tracking, and drive alignment across leadership.</li>
+                                    <li><span class="bullet">></span> Re-architected the Apple Ads Attribution platform;
+                                        migrated 10+ services reducing time-to-market by 80%.</li>
+                                    <li><span class="bullet">></span> Directed multi-team migration of advertiser
+                                        reporting to Apache Druid and established new API standards.</li>
+                                    <li><span class="bullet">></span> Led the launch of Insights BI tool and designed a
+                                        multi-domain Ads on Maps architecture.</li>
                                 </ul>
                             </div>
                         </div>
@@ -138,9 +166,13 @@
                                 <h3>Sr. Software Development Engineer</h3>
                                 <h4 class="company mb-3">Amazon // TX, WA, CA</h4>
                                 <ul class="tech-specs">
-                                    <li><span class="bullet">></span> Led a team of six engineers delivering integrations between Amazon External Fulfillment Systems and third-party warehouses.</li>
-                                    <li><span class="bullet">></span> Modernized a 15-year-old legacy platform, improving developer velocity 45% and reducing onboarding 7 weeks.</li>
-                                    <li><span class="bullet">></span> Scaled cue-point, skip-intro, and end-credit detection using LLM pipelines, improving accuracy 54%.</li>
+                                    <li><span class="bullet">></span> Led a team of six engineers delivering
+                                        integrations between Amazon External Fulfillment Systems and third-party
+                                        warehouses.</li>
+                                    <li><span class="bullet">></span> Modernized a 15-year-old legacy platform,
+                                        improving developer velocity 45% and reducing onboarding 7 weeks.</li>
+                                    <li><span class="bullet">></span> Scaled cue-point, skip-intro, and end-credit
+                                        detection using LLM pipelines, improving accuracy 54%.</li>
                                 </ul>
                             </div>
                         </div>
@@ -153,8 +185,10 @@
                                 <h3>Software Engineer</h3>
                                 <h4 class="company mb-3">Motorola Solutions // Chicago, IL</h4>
                                 <ul class="tech-specs">
-                                    <li><span class="bullet">></span> Built cloud-based microservices for state/federal query search powering 911 call centers and police workstations.</li>
-                                    <li><span class="bullet">></span> Developed and secured C#/.NET and Node.js microservices deployed to Azure Kubernetes with CI/CD.</li>
+                                    <li><span class="bullet">></span> Built cloud-based microservices for state/federal
+                                        query search powering 911 call centers and police workstations.</li>
+                                    <li><span class="bullet">></span> Developed and secured C#/.NET and Node.js
+                                        microservices deployed to Azure Kubernetes with CI/CD.</li>
                                 </ul>
                             </div>
                         </div>
@@ -167,7 +201,8 @@
                                 <h3>Application Developer</h3>
                                 <h4 class="company mb-3">Atos Solutions // Irving, TX</h4>
                                 <ul class="tech-specs">
-                                    <li><span class="bullet">></span> Created unified ServiceNow platform, integrating multiple cloud APIs for automated infrastructure provisioning.</li>
+                                    <li><span class="bullet">></span> Created unified ServiceNow platform, integrating
+                                        multiple cloud APIs for automated infrastructure provisioning.</li>
                                 </ul>
                             </div>
                         </div>
@@ -182,14 +217,15 @@
                         <h2 class="section-title">ENGINEERING SPECS</h2>
                         <div class="title-decorator"></div>
                     </div>
-                    
+
                     <div class="specs-grid">
                         <div class="spec-card glass-card hover-glow">
                             <div class="spec-icon">01</div>
                             <h3 class="spec-title">PROPULSION</h3>
                             <p class="spec-desc">Backend & Architecture</p>
                             <div class="skill-tags">
-                                <span>Java</span><span>Python</span><span>Go</span><span>C++</span><span>System Design</span>
+                                <span>Java</span><span>Python</span><span>Go</span><span>C++</span><span>System
+                                    Design</span>
                             </div>
                         </div>
                         <div class="spec-card glass-card hover-glow">
@@ -218,8 +254,9 @@
                 <div class="content-wrapper max-w-2xl mx-auto">
                     <div class="glass-card text-center p-12 custom-border-glow">
                         <h2 class="section-title text-3xl mb-4">ESTABLISH COMMS LINK</h2>
-                        <p class="mb-8 text-light-gray text-lg">Currently open to architectural discussions or critical mission briefings.</p>
-                        
+                        <p class="mb-8 text-light-gray text-lg">Currently open to architectural discussions or critical
+                            mission briefings.</p>
+
                         <div class="signal-strength mb-10 flex flex-col items-center gap-2">
                             <span class="font-hud tracking-widest text-sm opacity-80">SIGNAL: STRONG</span>
                             <div class="bars flex gap-1 h-6 items-end">
@@ -230,12 +267,15 @@
                                 <div class="bar w-2 bg-neon-green h-full"></div>
                             </div>
                         </div>
-                        
-                        <a href="mailto:7.yashshah@gmail.com" class="btn-primary-neon px-8 py-4 text-lg inline-block font-hud tracking-widest uppercase relative overflow-hidden group">
+
+                        <a href="mailto:7.yashshah@gmail.com"
+                            class="btn-primary-neon px-8 py-4 text-lg inline-block font-hud tracking-widest uppercase relative overflow-hidden group">
                             <span class="relative z-10">INITIATE TRANSMISSION</span>
-                            <div class="absolute inset-0 bg-accent-red transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 z-0"></div>
+                            <div
+                                class="absolute inset-0 bg-accent-red transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 z-0">
+                            </div>
                         </a>
-                        
+
                         <footer class="mt-12 pt-6 border-t border-glass text-xs font-hud tracking-widest opacity-60">
                             <p>&copy; 2026 YASH SHAH // ORBITAL APEX THEME // ALL SYSTEMS NOMINAL</p>
                         </footer>
