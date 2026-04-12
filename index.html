@@ -1,45 +1,253 @@
-<html>
-<head>
-<title>Home</title>
-        <script src="https://code.jquery.com/jquery-3.3.1.min.js" crossorigin="anonymous"></script>
-        <link rel="icon" href="images/favicon/favicon.ico" type="image/x-icon" />
-        <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
-        <link rel="manifest" href="images/favicon/site.webmanifest">
-        <link rel="mask-icon" href="images/favicon/safari-pinned-tab.svg" color="#5bbad5">
-        <meta name="msapplication-TileColor" content="#da532c">
-        <meta name="theme-color" content="#ffffff">
-</head>
-<body>
-<div id="header"></div>
+<!DOCTYPE html>
+<html lang="en">
 
-<div class="container main-container custom-body-font">
-    <div class="row">
-        <div class="col-8">
-            <br>
-            <p id="paragraph_heading"> ~ &nbsp;/ &nbsp;  About Me</p>
-            <br>
-            <p>I'm Yash Shah, a Software Engineer at <b>Amazon</b>.
-                <br>Currently I am working on backend services suporting Amazon Advertisement
-                <br>Prior to Amazon, I worked at <b>Motorola Solutions</b> where I wrote c#.net and nodejs code to develop backend micro services which empowers Motorola's mission critical softwares.. 
-                <br><br>
-                Always inquisitive to know 'How IT Works ?', and that's the reason I am very much interested to build backends. 
-                <br>Apart from coding, I am either sleeping, thinking about interesting things, and consuming various media. I like to travel, long road trips 
-                <b>if(!timeconstrain ? roadtrip : fly)</b>, a gamer by heart - stuck on 'Destiny 2' for a while.
-            </p>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yash Shah | Orbital Apex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <!-- Persistent HUD Overlay -->
+    <div class="hud-container">
+        <!-- Corner brackets -->
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+
+        <!-- Telemetry Data -->
+        <div class="hud-telemetry top-left">
+            <div class="label">PILOT</div>
+            <div class="value">YASH SHAH</div>
+            <div class="sub-label">STAFF SWE [APPLE]</div>
         </div>
-        <div class="col-4">
-            <br>
-            <img class="main_pic" src="images/main_pic.jpg">
+        <div class="hud-telemetry top-right text-right">
+            <div class="label">SYS STATUS</div>
+            <div class="value text-neon-green blink">NOMINAL</div>
+            <div class="sub-label">LATENCY: 12ms</div>
+        </div>
+        <div class="hud-telemetry bottom-left">
+            <div class="label">VELOCITY (MACH)</div>
+            <div class="value" id="hud-velocity">0.00</div>
+            <div class="telemetry-bar"><div class="bar-fill" id="velocity-bar"></div></div>
+        </div>
+        <div class="hud-telemetry bottom-right text-right">
+            <div class="label">ALTITUDE (KM)</div>
+            <div class="value" id="hud-altitude">0000</div>
+            <div class="telemetry-bar right-align"><div class="bar-fill" id="altitude-bar"></div></div>
+        </div>
+
+        <!-- Center Crosshair/Focus -->
+        <div class="hud-center">
+            <div class="crosshair"></div>
         </div>
     </div>
-</div>
 
-<script> 
-        $(function(){
-          $("#header").load("template.html"); 
-        });
-        </script> 
+    <!-- Navigation -->
+    <nav class="orbit-nav">
+        <div class="brand">ORBITAL<span class="text-accent-red">APEX</span></div>
+        <ul class="nav-links">
+            <li><a href="#launchpad" data-target="launchpad">01_LAUNCH</a></li>
+            <li><a href="#experience" data-target="experience">02_EXPERIENCE</a></li>
+            <li><a href="#skills" data-target="skills">03_SYSTEMS</a></li>
+            <li><a href="#projects" data-target="projects">04_ARCHIVES</a></li>
+        </ul>
+        <button class="comms-btn" onclick="document.getElementById('contact').scrollIntoView();">OPEN COMMS</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="viewport-container" id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- SECTION 1: LAUNCHPAD -->
+            <section id="launchpad" class="panel section-launchpad">
+                <!-- Background track lines -->
+                <div class="track-lines-bg"></div>
+                <div class="starfield-bg"></div>
+                
+                <div class="content-wrapper">
+                    <div class="launch-sequence">
+                        <div class="starting-lights">
+                            <!-- F1 Starting Lights -->
+                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
+                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
+                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
+                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
+                            <div class="light-group"><div class="light"></div><div class="light"></div></div>
+                        </div>
+                    </div>
+                    <div class="hero-title-group">
+                        <h2 class="pre-title">MISSION COMMANDER</h2>
+                        <h1 class="main-title glitch-effect" data-text="YASH SHAH">YASH SHAH</h1>
+                        <h3 class="role-title">Staff Software Engineer <span class="text-apple">@Apple</span></h3>
+                        <p class="mission-brief text-light-gray">
+                            Architecting high-velocity systems that defy gravity and operate at limitless scale.<br>
+                            Merging the precision of F1 telemetry with the vastness of space exploration.
+                        </p>
+                        <div class="scroll-indicator mt-8">
+                            <span>ENGAGE THRUSTERS</span>
+                            <div class="mouse"><div class="wheel"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: EXPERIENCE -->
+            <section id="experience" class="panel section-experience relative z-10">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <h2 class="section-title">FLIGHT LOGS</h2>
+                        <div class="title-decorator"></div>
+                    </div>
+                    
+                    <div class="timeline-track">
+                        <div class="track-line-vertical"></div>
+                        
+                        <div class="f1-car-marker text-accent-red" id="f1-car">
+                            <div id="smoke-container"></div>
+                            <img src="/lego_f1_pristine.png" alt="Ferrari Lego F1 Car" class="car-image relative z-10" />
+                        </div>
+                        
+                        <!-- Apple -->
+                        <div class="timeline-node current-node">
+                            <div class="node-marker glow-apple"></div>
+                            <div class="node-content glass-card border-apple">
+                                <div class="node-time text-apple-light mb-1">JUNE 2025 — PRESENT</div>
+                                <h3>Staff Software Engineer / Engineering Manager</h3>
+                                <h4 class="company apple mb-3 text-apple">Apple // Austin, TX</h4>
+                                <ul class="tech-specs">
+                                    <li><span class="bullet">></span> Lead a team of 5 Sr. Engineers and 8 contractors, managing performance and growth plans.</li>
+                                    <li><span class="bullet">></span> Re-architected Apple Ads Attribution platform, migrating 10+ services and reducing time-to-market 80%.</li>
+                                    <li><span class="bullet">></span> Directed multi-team migration of advertiser reporting to Apache Druid, scaling analytics workloads.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Amazon -->
+                        <div class="timeline-node">
+                            <div class="node-marker"></div>
+                            <div class="node-content glass-card border-neon-blue">
+                                <div class="node-time text-neon-blue mb-1">MARCH 2020 — JUNE 2025</div>
+                                <h3>Tech Lead / Sr. SDE</h3>
+                                <h4 class="company mb-3">Amazon // TX, WA, CA</h4>
+                                <ul class="tech-specs">
+                                    <li><span class="bullet">></span> Managed integrations between Amazon External Fulfillment Systems and third-party warehouses.</li>
+                                    <li><span class="bullet">></span> Scaled skip-intro detection using LLM and ML pipelines, improving accuracy by 54%.</li>
+                                    <li><span class="bullet">></span> Built microservices for next-gen FulfillmentOS delivering sub-2ms latency.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Motorola Solutions -->
+                        <div class="timeline-node">
+                            <div class="node-marker"></div>
+                            <div class="node-content glass-card border-neon-blue">
+                                <div class="node-time text-neon-blue mb-1">SEPT 2017 — MARCH 2020</div>
+                                <h3>Software Engineer</h3>
+                                <h4 class="company mb-3">Motorola Solutions // Chicago, IL</h4>
+                                <ul class="tech-specs">
+                                    <li><span class="bullet">></span> Built cloud-based microservices for state/federal query search powering 911 call centers.</li>
+                                    <li><span class="bullet">></span> Developed and secured C#/.NET and Node.js microservices deployed to Azure Kubernetes.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Atos Solutions -->
+                        <div class="timeline-node">
+                            <div class="node-marker"></div>
+                            <div class="node-content glass-card border-neon-blue">
+                                <div class="node-time text-neon-blue mb-1">JULY 2016 — AUG 2017</div>
+                                <h3>Application Developer</h3>
+                                <h4 class="company mb-3">Atos Solutions // Irving, TX</h4>
+                                <ul class="tech-specs">
+                                    <li><span class="bullet">></span> Created unified ServiceNow platform integrating cloud APIs for automated infrastructure provisioning.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: SYSTEMS (SKILLS) -->
+            <section id="skills" class="panel section-skills relative z-10">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <h2 class="section-title">ENGINEERING SPECS</h2>
+                        <div class="title-decorator"></div>
+                    </div>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-card glass-card hover-glow">
+                            <div class="spec-icon">01</div>
+                            <h3 class="spec-title">PROPULSION</h3>
+                            <p class="spec-desc">Backend & Architecture</p>
+                            <div class="skill-tags">
+                                <span>Java</span><span>Python</span><span>Go</span><span>C++</span><span>System Design</span>
+                            </div>
+                        </div>
+                        <div class="spec-card glass-card hover-glow">
+                            <div class="spec-icon">02</div>
+                            <h3 class="spec-title">AERODYNAMICS</h3>
+                            <p class="spec-desc">Frontend & UI/UX</p>
+                            <div class="skill-tags">
+                                <span>React</span><span>Vue</span><span>TypeScript</span><span>Three.js</span><span>GSAP</span>
+                            </div>
+                        </div>
+                        <div class="spec-card glass-card hover-glow">
+                            <div class="spec-icon">03</div>
+                            <h3 class="spec-title">PAYLOAD</h3>
+                            <p class="spec-desc">Data & Infrastructure</p>
+                            <div class="skill-tags">
+                                <span>AWS</span><span>Kubernetes</span><span>Docker</span><span>PostgreSQL</span><span>Redis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: REMOVED -->
+            <!-- SECTION 5: CONTACT -->
+            <section id="contact" class="panel section-contact relative z-10">
+                <div class="content-wrapper max-w-2xl mx-auto">
+                    <div class="glass-card text-center p-12 custom-border-glow">
+                        <h2 class="section-title text-3xl mb-4">ESTABLISH COMMS LINK</h2>
+                        <p class="mb-8 text-light-gray text-lg">Currently open to architectural discussions or critical mission briefings.</p>
+                        
+                        <div class="signal-strength mb-10 flex flex-col items-center gap-2">
+                            <span class="font-hud tracking-widest text-sm opacity-80">SIGNAL: STRONG</span>
+                            <div class="bars flex gap-1 h-6 items-end">
+                                <div class="bar w-2 bg-neon-green h-1/5"></div>
+                                <div class="bar w-2 bg-neon-green h-2/5"></div>
+                                <div class="bar w-2 bg-neon-green h-3/5"></div>
+                                <div class="bar w-2 bg-neon-green h-4/5"></div>
+                                <div class="bar w-2 bg-neon-green h-full"></div>
+                            </div>
+                        </div>
+                        
+                        <a href="mailto:7.yashshah@gmail.com" class="btn-primary-neon px-8 py-4 text-lg inline-block font-hud tracking-widest uppercase relative overflow-hidden group">
+                            <span class="relative z-10">INITIATE TRANSMISSION</span>
+                            <div class="absolute inset-0 bg-accent-red transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 z-0"></div>
+                        </a>
+                        
+                        <footer class="mt-12 pt-6 border-t border-glass text-xs font-hud tracking-widest opacity-60">
+                            <p>&copy; 2026 YASH SHAH // ORBITAL APEX THEME // ALL SYSTEMS NOMINAL</p>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- F1 Dust/Particle Layer (Dynamically added via JS or CSS) -->
+    <div id="particle-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <script type="module" src="/main.js"></script>
 </body>
+
 </html>
