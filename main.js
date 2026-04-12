@@ -3,18 +3,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 // --- 1. BOOT SEQUENCE (STARTING LIGHTS) ---
 function initBootSequence() {
+    // 1. One-time Title Fade-In
+    gsap.fromTo('.hero-title-group', 
+        { opacity: 0, y: 50 }, 
+        { opacity: 1, y: 0, duration: 1.5, ease: "power3.out", delay: 0.5 }
+    );
+
     const lights = document.querySelectorAll('.light');
     if (lights.length === 0) return;
 
-    const tl = gsap.timeline({
-        onComplete: () => {
-            gsap.to('.launch-sequence', { x: 200, opacity: 0, duration: 1, ease: "power2.in" });
-            gsap.fromTo('.hero-title-group', 
-                { opacity: 0, y: 50 }, 
-                { opacity: 1, y: 0, duration: 1.5, ease: "power3.out" }
-            );
-        }
-    });
+    // 2. Infinite Looping Lights Sequence
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 3 });
+
+    // Reset container and lights for each cycle
+    tl.set('.launch-sequence', { x: 0, opacity: 1 });
+    tl.set(lights, { backgroundColor: '#1a1a1a', boxShadow: 'none', opacity: 1 });
 
     // 5 Red Lights On Sequence
     for (let i = 0; i < 5; i++) {
@@ -35,8 +38,8 @@ function initBootSequence() {
         duration: 0.1 
     });
     
-    // Fade out sequence panel
-    tl.to(lights, { opacity: 0, duration: 0.5 }, "+=0.3");
+    // Fly sequence panel off-screen
+    tl.to('.launch-sequence', { x: 200, opacity: 0, duration: 1, ease: "power2.in" }, "+=0.8");
 }
 
 // --- 2. HUD TELEMETRY CONTROLS ---
