@@ -15,9 +15,12 @@ function initBootSequence() {
     // 2. Infinite Looping Lights Sequence
     const tl = gsap.timeline({ repeat: -1, repeatDelay: 3 });
 
-    // Reset container and lights for each cycle
+    // Reset container and explicitly wipe lights for the new cycle
     tl.set('.launch-sequence', { x: 0, opacity: 1 });
     tl.set(lights, { backgroundColor: '#1a1a1a', boxShadow: 'none', opacity: 1 });
+
+    // Pause for 1 second of suspense before the sequence starts
+    tl.to({}, { duration: 1.0 });
 
     // 5 Red Lights On Sequence
     for (let i = 0; i < 5; i++) {
@@ -25,7 +28,7 @@ function initBootSequence() {
             backgroundColor: '#FF0000', 
             boxShadow: '0 0 20px #FF0000', 
             duration: 0.2 
-        }, i * 0.4);
+        }, i * 0.4 + 1.0); // Offset by the suspense pause
     }
     
     // brief pause
@@ -40,6 +43,9 @@ function initBootSequence() {
     
     // Fly sequence panel off-screen
     tl.to('.launch-sequence', { x: 200, opacity: 0, duration: 1, ease: "power2.in" }, "+=0.8");
+    
+    // Wipe lights to default black completely off-screen, eliminating the 1-frame green flash bug on loop restart
+    tl.set(lights, { backgroundColor: '#1a1a1a', boxShadow: 'none' });
 }
 
 // --- 2. HUD TELEMETRY CONTROLS ---
